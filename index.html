@@ -202,7 +202,7 @@ h1.fit{display:block}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(7px);opacity:1}}
 
 /* save the date scroll */
-.scroll{position:relative;width:min(84vw,320px);margin:26px auto 0;--H:440px;height:calc(var(--H) + 140px);touch-action:none;user-select:none;-webkit-user-select:none}
+.scroll{position:relative;width:min(84vw,320px);margin:26px auto 0;--H:552px;height:calc(var(--H) + 140px);touch-action:none;user-select:none;-webkit-user-select:none}
 .rod{position:absolute;left:-16px;right:-16px;top:0;height:16px;border-radius:8px;z-index:3;
   background:linear-gradient(180deg,#f7e8bb 0%,#d2ad62 35%,#9c7735 70%,#c8a35b 100%);box-shadow:0 3px 6px rgba(92,70,30,.25)}
 .rod::before,.rod::after,.roll::before,.roll::after{content:"";position:absolute;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;
@@ -215,7 +215,7 @@ h1.fit{display:block}
 .sheet-in .bd{position:absolute;inset:12px;border:1px solid var(--gold);outline:1px solid rgba(184,146,74,.45);outline-offset:-6px;pointer-events:none}
 .sheet-in .rc{position:absolute;width:92px;pointer-events:none}
 .rc.tl{left:-26px;top:-24px;transform:rotate(-20deg)}.rc.tr{right:-26px;top:-24px;transform:rotate(30deg)}
-.rc.bl{left:-26px;bottom:-24px;transform:rotate(200deg)}.rc.br{right:-26px;bottom:-24px;transform:rotate(130deg)}
+.rc.bl{left:-38px;bottom:-36px;transform:rotate(200deg)}.rc.br{right:-38px;bottom:-36px;transform:rotate(130deg)}
 .sheet-in > *{position:relative}
 .sheet-in .medal{width:58px}
 .sd-t{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--wine);margin-top:6px;line-height:1.1}
@@ -223,8 +223,13 @@ h1.fit{display:block}
 .sd-date{display:flex;align-items:center;gap:14px;margin:16px 0 12px;font-family:var(--serif);color:var(--wine)}
 .sd-date .side{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-family:var(--sans);color:var(--ink);padding:6px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);min-width:76px}
 .sd-date .big{font-size:60px;line-height:1;font-weight:500}
-.sd-yr{font-family:var(--serif);font-size:18px;letter-spacing:.3em;color:var(--gold-d)}
+.sd-yr{font-family:var(--serif);font-size:18px;letter-spacing:.3em;color:var(--gold-d);margin-bottom:2px}
 .sd-ev{font-size:13px;line-height:1.55;margin-top:12px;color:var(--ink)}
+.sd-blk{width:100%;max-width:250px;margin-top:12px}
+.sd-h{font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);text-align:center;margin-bottom:7px}
+.sd-dl{display:grid;grid-template-columns:auto 1fr;column-gap:9px;row-gap:3px;margin:0;text-align:left;font-size:11.5px;line-height:1.45;color:var(--ink)}
+.sd-dl dt{font-size:8.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);padding-top:2px}
+.sd-dl dd{margin:0}
 .sd-ev b{font-weight:600;color:var(--wine);letter-spacing:.06em}
 .roll{position:absolute;left:-6px;right:-6px;top:12px;height:24px;border-radius:12px;z-index:4;will-change:transform;cursor:grab;
   background:linear-gradient(180deg,#fffaf0 0%,#f1e4cc 40%,#d9c6a3 75%,#efe2c8 100%);box-shadow:0 6px 10px rgba(92,70,30,.25)}
@@ -437,9 +442,11 @@ h1.fit{display:block}
           <div class="sd-n">Aifa &amp; Sahal</div>
           <div class="sd-date"><span class="side">Monday</span><span class="big">04</span><span class="side">January</span></div>
           <div class="sd-yr">2027</div>
-          <div class="sd-ev"><b>THE NIKKAH</b> · After Asr Salah<br>Masjid Ibrahim Al-Khaleel, Bunder</div>
+          <div class="sd-blk"><div class="sd-h">Nikkah Details</div>
+            <dl class="sd-dl"><dt>Date</dt><dd>4th January 2027</dd><dt>Time</dt><dd>After Asr Salah</dd><dt>Venue</dt><dd>Masjid Ibrahim Al-Khaleel, Nellikai&nbsp;Rd, Bunder, Mangaluru</dd></dl></div>
           <svg class="orn" viewBox="0 0 180 16" aria-hidden="true" style="width:120px;margin:10px auto 4px"><use href="#ornLine"/></svg>
-          <div class="sd-ev" style="margin-top:0"><b>RECEPTION</b> · Tue, 5 January<br>After Maghrib Salah · Indiana Hall</div>
+          <div class="sd-blk"><div class="sd-h">Reception Details</div>
+            <dl class="sd-dl"><dt>Date</dt><dd>5th January 2027</dd><dt>Time</dt><dd>12:30 PM – 2:00 PM</dd><dt>Venue</dt><dd>Indiana Hall</dd></dl></div>
         </div>
       </div>
       <div class="roll" id="roll">
@@ -468,7 +475,7 @@ h1.fit{display:block}
         <button id="icsBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a5a22" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/></svg>Both events (iPhone / Outlook)</button>
         <a id="gNik" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a5a22" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Nikkah (Google Calendar)</a>
         <a id="gRec" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a5a22" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Reception (Google Calendar)</a>
-        <small>Calendar times are a guide: the Nikkah is after Asr Salah (entry at 4:00 PM) and the Reception after Maghrib Salah (entry at 6:30 PM).</small>
+        <small>Calendar times are a guide: the Nikkah is after Asr Salah (entry at 4:00 PM). The Reception is from 12:30 PM to 2:00 PM.</small>
       </div>
     </div>
   </section>
@@ -499,7 +506,7 @@ h1.fit{display:block}
       <div class="when">Tuesday · January</div>
       <div class="big">05</div>
       <div class="when" style="margin-top:0">2027</div>
-      <div class="tm" style="margin-top:12px">After Maghrib Salah</div>
+      <div class="tm" style="margin-top:12px">12:30 PM – 2:00 PM</div>
       <div class="pl"><b>Indiana Hall</b>Mangaluru, Karnataka</div>
       <p class="note">Your presence and duas will make our celebration complete.</p>
     </div>
@@ -896,7 +903,7 @@ function eventCard(o) {
 /* ---------------- calendar ---------------- */
 const EVENTS = [
   { t: 'Nikkah of Aifa & Sahal', s: '20270104T103000Z', e: '20270104T123000Z', loc: 'Masjid Ibrahim Al-Khaleel, Nellikai Road, Bunder, Mangaluru, Karnataka, India', d: 'Nikkah Ceremony · After Asr Salah. Dress: traditional / elegant modest attire (ivory & soft gold).', v: 'nikkah' },
-  { t: 'Wedding Reception of Aifa & Sahal', s: '20270105T130000Z', e: '20270105T163000Z', loc: 'Indiana Hall, Mangaluru, Karnataka, India', d: 'Wedding Reception · After Maghrib Salah. Dress: traditional / formal festive attire (champagne, ivory & gold).', v: 'reception' }
+  { t: 'Wedding Reception of Aifa & Sahal', s: '20270105T070000Z', e: '20270105T083000Z', loc: 'Indiana Hall, Mangaluru, Karnataka, India', d: 'Wedding Reception · 12:30 PM – 2:00 PM. Dress: traditional / formal festive attire (champagne, ivory & gold).', v: 'reception' }
 ];
 function gcal(ev) { return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.t) + '&dates=' + ev.s + '/' + ev.e + '&details=' + encodeURIComponent(ev.d + '\nMap: ' + mapUrl(ev.v)) + '&location=' + encodeURIComponent(ev.loc) + '&ctz=Asia/Kolkata'; }
 function ics() {
@@ -954,6 +961,7 @@ function initScroll() {
   const move = e => { if (!drag) return; const dy = e.clientY - sy; moved = Math.max(moved, Math.abs(dy)); set(Math.max(0, Math.min(1, sp + dy / H))); };
   const up = () => { if (!drag) return; drag = false; if (moved < 6 || p > .22) reveal(); else tween(0, 400); };
   [tassel, roll].forEach(el => { el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); });
+  wrap.addEventListener('click', () => { if (!done) reveal(); });
   tassel.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } });
 }
 
@@ -975,13 +983,13 @@ const Music = {
   playing: false,
   set(on) { this.playing = on; const b = $('#music'); b.classList.toggle('playing', on); b.classList.remove('nudge'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); },
   start() { // called inside the guest's tap
-    if (audio) { audio.volume = 0; const p = audio.play(); if (p && p.catch) p.catch(() => { $('#music').classList.add('nudge', 'show'); }); let v = 0; const iv = setInterval(() => { v = Math.min(.7, v + .035); try { audio.volume = v; } catch (e) { } if (v >= .7) clearInterval(iv); }, 120); }
-    else if (ytOk) { try { yt.unMute(); yt.setVolume(0); yt.playVideo(); } catch (e) { } let v = 0; const iv = setInterval(() => { v = Math.min(70, v + 4); try { yt.setVolume(v); } catch (e) { } if (v >= 70) clearInterval(iv); }, 120); }
+    if (audio) { audio.volume = 0; const p = audio.play(); if (p && p.catch) p.catch(() => { $('#music').classList.add('nudge', 'show'); }); let v = 0; const iv = setInterval(() => { v = Math.min(.45, v + .025); try { audio.volume = v; } catch (e) { } if (v >= .45) clearInterval(iv); }, 120); }
+    else if (ytOk) { try { yt.unMute(); yt.setVolume(0); yt.playVideo(); } catch (e) { } let v = 0; const iv = setInterval(() => { v = Math.min(45, v + 3); try { yt.setVolume(v); } catch (e) { } if (v >= 45) clearInterval(iv); }, 120); }
     setTimeout(() => { if (!this.playing) $('#music').classList.add('nudge'); }, 2500);
   },
   toggle() {
-    if (audio) { if (audio.paused) { audio.volume = .7; audio.play().catch(() => {}); } else audio.pause(); }
-    else if (ytOk) { if (this.playing) yt.pauseVideo(); else { yt.unMute(); yt.setVolume(70); yt.playVideo(); } }
+    if (audio) { if (audio.paused) { audio.volume = .45; audio.play().catch(() => {}); } else audio.pause(); }
+    else if (ytOk) { if (this.playing) yt.pauseVideo(); else { yt.unMute(); yt.setVolume(45); yt.playVideo(); } }
   },
   pause() { if (audio) audio.pause(); else if (ytOk) yt.pauseVideo(); },
   resume() { if (audio) audio.play().catch(() => {}); else if (ytOk) yt.playVideo(); }
@@ -1065,7 +1073,7 @@ async function boot() {
 
   const evs = [
     { v: 'nikkah', scene: sceneN, icon: EV_ICON.nikkah, title: 'The <em>Nikkah</em>', day: 'Monday · 4 January 2027', time: 'After Asr Salah', place: 'Masjid Ibrahim Al-Khaleel, Nellikai Road, Bunder, Mangaluru', dress: 'Traditional · elegant modest attire', sw: ['#fbf6ee', '#e3cf9c', '#c9a35a'], swn: 'Ivory & soft gold' },
-    { v: 'reception', scene: sceneR, icon: EV_ICON.reception, title: 'The <em>Reception</em>', day: 'Tuesday · 5 January 2027', time: 'After Maghrib Salah', place: 'Indiana Hall, Mangaluru', dress: 'Traditional · formal festive attire', sw: ['#f0dcc0', '#fbf6ee', '#c9a35a'], swn: 'Champagne, ivory & gold' }
+    { v: 'reception', scene: sceneR, icon: EV_ICON.reception, title: 'The <em>Reception</em>', day: 'Tuesday · 5 January 2027', time: '12:30 PM – 2:00 PM', place: 'Indiana Hall, Mangaluru', dress: 'Traditional · formal festive attire', sw: ['#f0dcc0', '#fbf6ee', '#c9a35a'], swn: 'Champagne, ivory & gold' }
   ];
   const evHtml = evs.map(eventCard);
   Carousel($('#evCar'), [...evHtml, ...evHtml.map(h => h.replace(/id="(ig\d|im\d)"/g, 'id="$1b"').replace(/url\(#(ig\d|im\d)\)/g, 'url(#$1b)'))], 2);
