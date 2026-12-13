@@ -446,7 +446,7 @@ h1.fit{display:block}
             <dl class="sd-dl"><dt>Date</dt><dd>4th January 2027</dd><dt>Time</dt><dd>After Asr Salah</dd><dt>Venue</dt><dd>Masjid Ibrahim Al-Khaleel, Nellikai&nbsp;Rd, Bunder, Mangaluru</dd></dl></div>
           <svg class="orn" viewBox="0 0 180 16" aria-hidden="true" style="width:120px;margin:10px auto 4px"><use href="#ornLine"/></svg>
           <div class="sd-blk"><div class="sd-h">Reception Details</div>
-            <dl class="sd-dl"><dt>Date</dt><dd>5th January 2027</dd><dt>Time</dt><dd>12:30 PM – 2:00 PM</dd><dt>Venue</dt><dd>Indiana Hall</dd></dl></div>
+            <dl class="sd-dl"><dt>Date</dt><dd>5th January 2027</dd><dt>Time</dt><dd>After Maghrib Salah</dd><dt>Venue</dt><dd>Indiana Convention Center, Jeppinamogaru, Mangaluru</dd></dl></div>
         </div>
       </div>
       <div class="roll" id="roll">
@@ -475,7 +475,7 @@ h1.fit{display:block}
         <button id="icsBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a5a22" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/></svg>Both events (iPhone / Outlook)</button>
         <a id="gNik" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a5a22" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Nikkah (Google Calendar)</a>
         <a id="gRec" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a5a22" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Reception (Google Calendar)</a>
-        <small>Calendar times are a guide: the Nikkah is after Asr Salah (entry at 4:00 PM). The Reception is from 12:30 PM to 2:00 PM.</small>
+        <small>Calendar times are a guide: the Nikkah is after Asr Salah (entry at 4:00 PM). The Reception is after Maghrib Salah (entry at 6:30 PM).</small>
       </div>
     </div>
   </section>
@@ -506,8 +506,8 @@ h1.fit{display:block}
       <div class="when">Tuesday · January</div>
       <div class="big">05</div>
       <div class="when" style="margin-top:0">2027</div>
-      <div class="tm" style="margin-top:12px">12:30 PM – 2:00 PM</div>
-      <div class="pl"><b>Indiana Hall</b>Mangaluru, Karnataka</div>
+      <div class="tm" style="margin-top:12px">After Maghrib Salah</div>
+      <div class="pl"><b>Indiana Convention Center</b>Jeppinamogaru, Mangaluru</div>
       <p class="note">Your presence and duas will make our celebration complete.</p>
     </div>
   </section>
@@ -889,7 +889,7 @@ const EV_ICON = {
 };
 const VENUES = {
   nikkah: { name: 'Masjid Ibrahim Al-Khaleel', addr: 'Nellikai Road, Bunder, Mangaluru, Karnataka, India', start: [96, 196], pin: [190, 92], route: 'M96 196 L80 196 L80 130 L152 130 L152 64 L190 64 L190 92' },
-  reception: { name: 'Indiana Hall', addr: 'Indiana Hall, Mangaluru, Karnataka, India', start: [96, 196], pin: [274, 150], route: 'M96 196 L80 196 L80 130 L228 130 L228 150 L274 150' }
+  reception: { name: 'Indiana Convention Center', addr: 'Indiana Convention Center, Jeppinamogaru, Mangaluru, Karnataka, India', start: [96, 196], pin: [274, 150], route: 'M96 196 L80 196 L80 130 L228 130 L228 150 L274 150' }
 };
 function mapUrl(v) { return CONFIG.maps[v] || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(VENUES[v].name + ', ' + VENUES[v].addr)); }
 function eventCard(o) {
@@ -903,7 +903,7 @@ function eventCard(o) {
 /* ---------------- calendar ---------------- */
 const EVENTS = [
   { t: 'Nikkah of Aifa & Sahal', s: '20270104T103000Z', e: '20270104T123000Z', loc: 'Masjid Ibrahim Al-Khaleel, Nellikai Road, Bunder, Mangaluru, Karnataka, India', d: 'Nikkah Ceremony · After Asr Salah. Dress: traditional / elegant modest attire (ivory & soft gold).', v: 'nikkah' },
-  { t: 'Wedding Reception of Aifa & Sahal', s: '20270105T070000Z', e: '20270105T083000Z', loc: 'Indiana Hall, Mangaluru, Karnataka, India', d: 'Wedding Reception · 12:30 PM – 2:00 PM. Dress: traditional / formal festive attire (champagne, ivory & gold).', v: 'reception' }
+  { t: 'Wedding Reception of Aifa & Sahal', s: '20270105T130000Z', e: '20270105T163000Z', loc: 'Indiana Convention Center, Jeppinamogaru, Mangaluru, Karnataka, India', d: 'Wedding Reception · After Maghrib Salah. Dress: traditional / formal festive attire (champagne, ivory & gold).', v: 'reception' }
 ];
 function gcal(ev) { return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.t) + '&dates=' + ev.s + '/' + ev.e + '&details=' + encodeURIComponent(ev.d + '\nMap: ' + mapUrl(ev.v)) + '&location=' + encodeURIComponent(ev.loc) + '&ctz=Asia/Kolkata'; }
 function ics() {
@@ -1073,7 +1073,7 @@ async function boot() {
 
   const evs = [
     { v: 'nikkah', scene: sceneN, icon: EV_ICON.nikkah, title: 'The <em>Nikkah</em>', day: 'Monday · 4 January 2027', time: 'After Asr Salah', place: 'Masjid Ibrahim Al-Khaleel, Nellikai Road, Bunder, Mangaluru', dress: 'Traditional · elegant modest attire', sw: ['#fbf6ee', '#e3cf9c', '#c9a35a'], swn: 'Ivory & soft gold' },
-    { v: 'reception', scene: sceneR, icon: EV_ICON.reception, title: 'The <em>Reception</em>', day: 'Tuesday · 5 January 2027', time: '12:30 PM – 2:00 PM', place: 'Indiana Hall, Mangaluru', dress: 'Traditional · formal festive attire', sw: ['#f0dcc0', '#fbf6ee', '#c9a35a'], swn: 'Champagne, ivory & gold' }
+    { v: 'reception', scene: sceneR, icon: EV_ICON.reception, title: 'The <em>Reception</em>', day: 'Tuesday · 5 January 2027', time: 'After Maghrib Salah', place: 'Indiana Convention Center, Jeppinamogaru, Mangaluru', dress: 'Traditional · formal festive attire', sw: ['#f0dcc0', '#fbf6ee', '#c9a35a'], swn: 'Champagne, ivory & gold' }
   ];
   const evHtml = evs.map(eventCard);
   Carousel($('#evCar'), [...evHtml, ...evHtml.map(h => h.replace(/id="(ig\d|im\d)"/g, 'id="$1b"').replace(/url\(#(ig\d|im\d)\)/g, 'url(#$1b)'))], 2);
