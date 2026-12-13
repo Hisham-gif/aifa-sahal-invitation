@@ -294,7 +294,7 @@ body.opened #mu{opacity:1;transform:none}
   /* ---------- ready: fonts + arch photo ---------- */
   const img = new Image(); img.src = 'https://images.unsplash.com/photo-1570112008549-e4181988109f?w=1300&q=78&auto=format';
   Promise.race([Promise.all([document.fonts ? document.fonts.ready : 0, new Promise(r => { img.onload = img.onerror = r; })]), new Promise(r => setTimeout(r, 3500))])
-    .then(() => { lay(); requestAnimationFrame(() => intro.classList.add('ready')); });
+    .then(() => { lay(); setTimeout(() => intro.classList.add('ready'), 30); });
 
   /* ---------- sound ---------- */
   const song = $('#song'), mu = $('#mu'); let AC;
@@ -314,7 +314,7 @@ body.opened #mu{opacity:1;transform:none}
     if (go || !intro.classList.contains('ready')) return; go = true; lay();
     chime(); fadeIn();
     const sr = $('#seal').getBoundingClientRect(); burst(sr.left + sr.width / 2, sr.top + sr.height / 2, 40);
-    requestAnimationFrame(() => intro.classList.add('ixo'));
+    setTimeout(() => intro.classList.add('ixo'), 16);
     setTimeout(() => { document.body.classList.remove('locked'); document.body.classList.add('opened'); $('#main').removeAttribute('aria-hidden'); scrollTo(0, 0); observe(); rain(); }, 1300);
     setTimeout(() => intro.classList.add('leave'), 2000);
     setTimeout(() => intro.remove(), 3100);
